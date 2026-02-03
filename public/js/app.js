@@ -334,22 +334,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-
-// ========================================
-// FUNCIÓN HELPER: DESACTIVAR TODOS LOS MODOS
-// ========================================
 function desactivarTodosModos() {
-  // Quitar todas las clases del body
+  // Treure les classes del body
   document.body.classList.remove("modo-daltonismo");
   document.body.classList.remove("modo-dislexia");
   document.body.classList.remove("modo-sensibilidad-luz");
   
-  // Desmarcar todos los checkboxes
+  // Desmarcar els checkboxes
   if (daltonismoCheck) daltonismoCheck.checked = false;
   if (dislexiaCheck) dislexiaCheck.checked = false;
   if (sensibilidadLuzCheck) sensibilidadLuzCheck.checked = false;
   
-  // Limpiar localStorage
+  //Netejar localStorage
   localStorage.removeItem("modoDaltonismo");
   localStorage.removeItem("modoDislexia");
   localStorage.removeItem("modoSensibilidadLuz");
