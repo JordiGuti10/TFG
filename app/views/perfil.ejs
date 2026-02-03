@@ -1,0 +1,152 @@
+<%- include("layout/header") %>
+
+<div class="admin-container" aria-labelledby="perfil-titulo">
+
+
+  <!-- Menú perfil d'usuari normal -->
+  <nav class="admin-menu" role="navigation" aria-label="Menú del perfil">
+    <h2 id="perfil-titulo">Mi Perfil</h2>
+    <a
+      href="/perfil"
+      class="<%= vista === 'cuenta' ? 'active' : '' %>"
+      aria-current="<%= vista === 'cuenta' ? 'page' : false %>"
+    >
+      Mi cuenta
+    </a>
+    <a
+      href="/perfil/solicitudes"
+      class="<%= vista === 'solicitudes' ? 'active' : '' %>"
+      aria-current="<%= vista === 'solicitudes' ? 'page' : false %>"
+    >
+      Mis solicitudes
+    </a>
+    <a
+      href="/perfil/solicitudes-contacto"
+      class="<%= vista === 'solicitudesContacto' ? 'active' : '' %>"
+      aria-current="<%= vista === 'solicitudesContacto' ? 'page' : false %>"
+    >
+      Mis solicitudes de contacto
+    </a>
+
+  </nav>
+
+  <div class="admin-content">
+
+    <% if (vista === "cuenta") { %>
+
+      <h2 id="mis-datos-titulo">Mis datos</h2>
+
+      <div class="perfil-card" role="region" aria-labelledby="mis-datos-titulo">
+        <h3 id="datos-personales-titulo">Datos personales</h3>
+
+        <p><strong>Nombre:</strong> <%= usuario.nombre %></p>
+        <p><strong>Email:</strong> <%= usuario.email %></p>
+
+        <hr>
+
+        <h3 id="modificar-datos-titulo">Modificar mis datos</h3>
+
+        <form action="/perfil/actualizar-datos" method="POST" class="perfil-form" role="form" aria-labelledby="modificar-datos-titulo">
+          <label>Nombre:</label>
+          <input type="text" name="nombre" value="<%= usuario.nombre %>" required aria-required="true" aria-label="Nombre">
+
+          <label>Email:</label>
+          <input type="email" name="email" value="<%= usuario.email %>" required aria-required="true" aria-label="Email">
+
+          <button type="submit" class="btn-primary">Guardar cambios</button>
+        </form>
+
+        <hr>
+
+        <form action="/perfil/cambiar-password" method="POST" class="perfil-form" role="form" aria-labelledby="cambiar-pass-titulo">
+          <h3 id="cambiar-pass-titulo" class="visually-hidden">Cambiar contraseña</h3>
+
+          <label>Contraseña actual:</label>
+          <input type="password" name="actual" required aria-required="true" aria-label="Contraseña actual" autocomplete="current-password">
+
+          <label>Nueva contraseña:</label>
+          <input type="password" name="nueva" required aria-required="true" aria-label="Nueva contraseña" autocomplete="new-password">
+
+          <label>Repetir nueva contraseña:</label>
+          <input type="password" name="nueva2" required aria-required="true" aria-label="Repetir nueva contraseña" autocomplete="new-password">
+
+          <button type="submit" class="btn-primary">Cambiar contraseña</button>
+        </form>
+      </div>
+
+    <% } %>
+
+    <% if (vista === "solicitudes") { %>
+
+      <h2 id="solicitudes-titulo">Mis solicitudes</h2>
+
+      <% if (solicitudes.length === 0) { %>
+
+        <p role="status" aria-live="polite">No has enviado ninguna solicitud todavía.</p>
+
+      <% } else { %>
+
+        <table class="admin-table" role="table" aria-describedby="solicitudes-titulo">
+          <thead>
+            <tr>
+              <th scope="col">Servicio</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Respuesta</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% solicitudes.forEach(s => { %>
+              <tr>
+                <td><%= s.servicio.nombre %></td>
+                <td><%= s.descripcion %></td>
+                <td><%= s.fecha.toLocaleDateString() %></td>
+                <td><%= s.estado %></td>
+                <td><%= s.respuesta ? s.respuesta : "Sin respuesta aún" %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+      <% } %>
+
+    <% } %>
+
+    <% if (vista === "solicitudesContacto") { %>
+
+      <h2 id="solicitudes-contacto-titulo">Mis solicitudes de contacto</h2>
+
+      <% if (!solicitudesContacto || solicitudesContacto.length === 0) { %>
+        <p role="status" aria-live="polite">No has enviado ninguna solicitud de contacto todavía.</p>
+      <% } else { %>
+        <table class="admin-table" role="table" aria-describedby="solicitudes-contacto-titulo">
+          <thead>
+            <tr>
+              <th scope="col">Asunto</th>
+              <th scope="col">Mensaje</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Respuesta del admin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% solicitudesContacto.forEach(s => { %>
+              <tr>
+                <td><%= s.asunto %></td>
+                <td><%= s.mensaje %></td>
+                <td><%= s.fecha.toLocaleDateString() %></td>
+                <td><%= s.respuesta ? s.respuesta : "Sin respuesta aún" %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+
+    <% } %>
+
+  </div>
+
+</div>
+
+<%- include("layout/footer") %>

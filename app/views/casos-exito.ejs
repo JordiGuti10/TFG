@@ -1,0 +1,89 @@
+<%- include("layout/header") %>
+
+<!-- llistar casos d'èxit -->
+<% if (modo === "lista") { %>
+
+  <section class="casos-section" aria-labelledby="casos-titulo">
+    <div class="casos-hero">
+      <h1 id="casos-titulo">Casos de Éxito</h1>
+      <p class="hero-subtitle">Descubre cómo hemos ayudado a nuestros clientes</p>
+    </div>
+
+    <div class="casos-container">
+      <% if (casos.length === 0) { %>
+        <div class="no-casos" role="status">
+          <p>Aún no hay casos de éxito publicados</p>
+        </div>
+      <% } else { %>
+        <div class="casos-grid" role="list">
+          <% casos.forEach(function(caso, index) { %>
+            <% 
+              // Calcular qué imagen usar (1, 2 o 3)
+              var numeroImagen = (index % 3) + 1;
+            %>
+            <article class="caso-card" role="listitem">
+              <a href="/casos-exito/<%= caso.slug %>" class="caso-link" aria-label="Ver caso completo: <%= caso.titulo %>">
+                <div class="caso-imagen">
+                  <img src="/img/caso-<%= numeroImagen %>.jpg" alt="Imagen representativa del caso de éxito <%= caso.titulo %>">
+                </div>
+                <div class="caso-body">
+                  <h2><%= caso.titulo %></h2>
+                  <p><%= caso.descripcionCorta %></p>
+                  <span class="leer-mas" aria-hidden="true">
+                    Ver caso completo
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </article>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+<% } %>
+
+<!-- Detall d'un cas d'èxit -->
+<% if (modo === "detalle") { %>
+
+  <article class="caso-detalle-section" aria-labelledby="caso-detalle-titulo">
+    <div class="caso-detalle-header">
+      <div class="caso-detalle-container">
+        <a href="/casos-exito" class="btn-volver" aria-label="Volver a la lista de casos de éxito">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Volver a casos de éxito
+        </a>
+        <h1 id="caso-detalle-titulo" class="caso-titulo"><%= caso.titulo %></h1>
+      </div>
+    </div>
+
+    <div class="caso-detalle-container">
+      <div class="caso-contenido" role="region" aria-label="Descripción del caso de éxito">
+        <p><%= caso.descripcionLarga %></p>
+      </div>
+
+      <% if (caso.videoYoutube && caso.videoYoutube.trim() !== '') { %>
+        <div class="caso-video-wrapper" role="region" aria-labelledby="video-titulo">
+          <h3 id="video-titulo">Video del proyecto</h3>
+          <a href="<%= caso.videoYoutube %>" target="_blank" rel="noopener noreferrer" class="btn-video" aria-label="Ver video del proyecto <%= caso.titulo %> en YouTube (se abre en nueva pestaña)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Ver video en YouTube
+          </a>
+        </div>
+      <% } %>
+
+    </div>
+  </article>
+
+<% } %>
+
+<%- include("layout/footer") %>

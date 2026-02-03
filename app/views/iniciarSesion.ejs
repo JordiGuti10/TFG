@@ -1,0 +1,29 @@
+<%- include("layout/header") %>
+
+<main class="auth-page">
+  <div class="auth-container">
+    <h2 id="login-titulo">Iniciar sesión</h2>
+
+    <% if (error) { %>
+      <p class="error" role="alert" aria-live="assertive"><%= error %></p>
+    <% } %>
+
+    <form
+      action="/login" method="POST" role="form" aria-labelledby="login-titulo"
+    >
+      <label>Email</label>
+      <input type="email" name="email" required aria-required="true" aria-label="Correo electrónico" autocomplete="email">
+
+      <label>Contraseña</label>
+      <input type="password" name="password" required aria-required="true" aria-label="Contraseña" autocomplete="current-password">
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p class="auth-link">
+      ¿No tienes cuenta? <a href="/registro">Regístrate aquí</a>
+    </p>
+  </div>
+</main>
+
+<%- include("layout/footer") %>

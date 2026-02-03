@@ -1,0 +1,545 @@
+<%- include("layout/header") %>
+
+<div class="admin-container" role="main" aria-labelledby="admin-title">
+
+  
+
+  <nav class="admin-menu" role="navigation" aria-label="Menú de administración">
+    <h1 id="admin-title">Panel de Administración</h1>
+    <a href="/admin" class="<%= vista === 'panel' ? 'active' : '' %>" aria-current="<%= vista === 'panel' ? 'page' : false %>">Inicio</a>
+    <a href="/admin/mi-cuenta" class="<%= vista === 'mi-cuenta' ? 'active' : '' %>" aria-current="<%= vista === 'mi-cuenta' ? 'page' : false %>">Mi cuenta</a>
+    <a href="/admin/usuarios" class="<%= vista === 'usuarios' ? 'active' : '' %>" aria-current="<%= vista === 'usuarios' ? 'page' : false %>">Usuarios</a>
+    <a href="/admin/servicios" class="<%= vista === 'servicios' ? 'active' : '' %>" aria-current="<%= vista === 'servicios' ? 'page' : false %>">Servicios</a>
+    <a href="/admin/solicitudes" class="<%= vista === 'solicitudes' ? 'active' : '' %>" aria-current="<%= vista === 'solicitudes' ? 'page' : false %>">Solicitudes</a>
+    <a href="/admin/blog" class="<%= vista === 'blog' ? 'active' : '' %>" aria-current="<%= vista === 'blog' ? 'page' : false %>">Blog</a>
+    <a href="/admin/contactanos" class="<%= vista === 'contacto' ? 'active' : '' %>">Solicitudes de contacto</a>
+    <a href="/admin/casos-exito" class="<%= vista === 'casos-exito' ? 'active' : '' %>" aria-current="<%= vista === 'casos-exito' ? 'page' : false %>"> Casos de éxito </a>
+  </nav>
+
+  <div class="admin-content">
+
+    <!-- Panell inici -->
+    <% if (vista === "panel") { %>
+      <h2>Bienvenido, administrador</h2>
+      <p>Aquí puedes gestionar todo.</p>
+    <% } %>
+
+    <!-- Usuaris -->
+    <% if (vista === "usuarios") { %>
+      <h2 id="tabla-usuarios-titulo">Usuarios registrados</h2>
+      <table class="admin-table" role="table" aria-labelledby="tabla-usuarios-titulo">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Email</th>
+            <th scope="col">Rol</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% usuarios.forEach(u => { %>
+            <tr>
+              <td><%= u.nombre %></td>
+              <td><%= u.email %></td>
+              <td><%= u.rol %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+
+    <!-- Serveis -->
+    <% if (vista === "servicios") { %>
+      <h2 id="tabla-servicios-titulo">Servicios</h2>
+
+      <a class="btn-primary" href="/admin/servicios/crear" aria-label="Crear nuevo servicio">Crear servicio</a>
+
+      <table class="admin-table" role="table" aria-labelledby="tabla-servicios-titulo">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+        <% servicios.forEach(s => { %>
+          <tr>
+            <td><%= s.idNumerico %></td>
+            <td><%= s.nombre %></td>
+            <td><%= s.precio %>€</td>
+            <td>
+              <a href="/admin/servicios/editar/<%= s._id %>" class="btn-small" aria-label="Editar servicio <%= s.nombre %>">Editar</a>
+
+              <form action="/admin/servicios/eliminar/<%= s._id %>" method="POST" style="display:inline-block;">
+                <button class="btn-small btn-danger"
+                        onclick="return confirm('¿Eliminar servicio?')"
+                        aria-label="Eliminar servicio <%= s.nombre %>">
+                  Eliminar
+                </button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+
+    <!-- Crear Servei -->
+    <% if (vista === "crear-servicio") { %>
+      <h2 id="crear-servicio-titulo">Crear servicio</h2>
+
+      <form action="/admin/servicios/crear" method="POST" class="admin-form" aria-labelledby="crear-servicio-titulo">
+        <label>ID numérico</label>
+        <input required type="number" name="idNumerico" aria-required="true">
+
+        <label>Nombre</label>
+        <input required type="text" name="nombre" aria-required="true">
+
+        <label>Descripción</label>
+        <textarea name="descripcion"></textarea>
+
+        <label>Descripción 2</label>
+        <textarea name="descripcion2"></textarea>
+
+        <label>Precio (€)</label>
+        <input required type="number" step="0.01" name="precio" aria-required="true">
+
+        <button class="btn-primary">Crear</button>
+      </form>
+    <% } %>
+
+    <!-- Editar servei -->
+    <% if (vista === "editar-servicio") { %>
+      <h2 id="editar-servicio-titulo">Editar servicio</h2>
+
+      <form action="/admin/servicios/editar/<%= servicio._id %>" method="POST" class="admin-form" aria-labelledby="editar-servicio-titulo">
+
+        <label>ID numérico (no editable)</label>
+        <input type="number" value="<%= servicio.idNumerico %>" disabled aria-disabled="true">
+
+        <label>Nombre</label>
+        <input required type="text" name="nombre" value="<%= servicio.nombre %>" aria-required="true">
+
+        <label>Descripción</label>
+        <textarea name="descripcion"><%= servicio.descripcion %></textarea>
+
+        <label>Descripción 2</label>
+        <textarea name="descripcion2"><%= servicio.descripcion2 %></textarea>
+
+        <label>Precio (€)</label>
+        <input required type="number" step="0.01" name="precio" value="<%= servicio.precio %>" aria-required="true">
+
+        <button class="btn-primary">Guardar cambios</button>
+      </form>
+    <% } %>
+
+    <!-- Consultar sol·licituds de serveis -->
+    <% if (vista === "solicitudes") { %>
+
+      <h2 id="tabla-solicitudes-titulo">Solicitudes de servicios</h2>
+
+      <table class="admin-table" role="table" aria-labelledby="tabla-solicitudes-titulo">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Email</th>
+            <th>Servicio</th>
+            <th>Descripción</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Respuesta</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% solicitudes.forEach(s => { %>
+            <tr>
+              <td><%= s.usuario.nombre %></td>
+              <td><%= s.usuario.email %></td>
+              <td><%= s.servicio.nombre %></td>
+              <td><%= s.descripcion %></td>
+              <td><%= s.fecha.toLocaleDateString() %></td>
+              <td><%= s.estado %></td>
+              <td>
+                <a href="/admin/solicitudes/responder/<%= s._id %>" class="btn-small" aria-label="Responder a solicitud de <%= s.usuario.nombre %>">Responder</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+    <% } %>
+
+    <!-- Apartat mi cuenta -->
+    <% if (vista === "mi-cuenta") { %>
+
+    <h2 id="mi-cuenta-titulo">Mi cuenta de administrador</h2>
+
+    <div class="perfil-card">
+        <h3>Modificar mis datos</h3>
+
+        <form action="/perfil/actualizar-datos" method="POST" class="perfil-form" aria-labelledby="mi-cuenta-titulo">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" value="<%= usuario.nombre %>" required aria-required="true">
+
+        <label>Email:</label>
+        <input type="email" name="email" value="<%= usuario.email %>" required aria-required="true">
+
+        <button type="submit" class="btn-primary">Guardar cambios</button>
+        </form>
+
+        <hr>
+
+        <form action="/perfil/cambiar-password" method="POST" class="perfil-form" aria-label="Formulario para cambiar contraseña">
+        <label>Contraseña actual:</label>
+        <input type="password" name="actual" required aria-required="true">
+
+        <label>Nueva contraseña:</label>
+        <input type="password" name="nueva" required aria-required="true">
+
+        <label>Repetir nueva contraseña:</label>
+        <input type="password" name="nueva2" required aria-required="true">
+
+        <button type="submit" class="btn-primary">Cambiar contraseña</button>
+        </form>
+
+    </div>
+
+    <% } %>
+
+    <!-- Respondre una sol·licitud de serveis -->
+    <% if (vista === "responder-solicitud") { %>
+
+      <h2 id="responder-solicitud-titulo">Responder solicitud</h2>
+
+      <div class="admin-card">
+
+        <p><strong>Cliente:</strong> <%= solicitud.usuario.nombre %> (<%= solicitud.usuario.email %>)</p>
+        <p><strong>Servicio:</strong> <%= solicitud.servicio.nombre %></p>
+        <p><strong>Descripción del cliente:</strong> <%= solicitud.descripcion %></p>
+
+        <form action="/admin/solicitudes/responder/<%= solicitud._id %>" method="POST" class="admin-form" aria-labelledby="responder-solicitud-titulo">
+
+          <label>Tu respuesta:</label>
+          <textarea name="respuesta" required aria-required="true"><%= solicitud.respuesta %></textarea>
+
+          <button class="btn-primary">Enviar respuesta</button>
+        </form>
+
+      </div>
+
+    <% } %>
+
+    <!-- Blog -->
+    <% if (vista === "blog") { %>
+
+      <h2 id="tabla-blog-titulo">Entradas del blog</h2>
+
+      <a class="btn-primary" href="/admin/blog/crear" aria-label="Crear nueva entrada de blog">Crear nueva entrada</a>
+
+      <table class="admin-table" role="table" aria-labelledby="tabla-blog-titulo">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Fecha</th>
+            <th>Comentarios</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% posts.forEach(p => { %>
+            <tr>
+              <td><%= p.titulo %></td>
+              <td><%= p.fecha.toLocaleDateString() %></td>
+              <td><%= p.comentarios.length %></td>
+              <td>
+                <a href="/admin/blog/editar/<%= p._id %>" class="btn-small" aria-label="Editar post <%= p.titulo %>">Editar</a>
+
+                <a href="/admin/blog/comentarios/<%= p._id %>" class="btn-small" aria-label="Ver comentarios del post <%= p.titulo %>">Comentarios</a>
+
+                <form action="/admin/blog/eliminar/<%= p._id %>" method="POST" style="display:inline-block;">
+                  <button onclick="return confirm('¿Eliminar este post?')" class="btn-small btn-danger" aria-label="Eliminar post <%= p.titulo %>">
+                    Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+    <% } %>
+
+    <!-- Crear un post al blog -->
+    <% if (vista === "crear-blog") { %>
+
+      <h2 id="crear-blog-titulo">Crear nueva entrada</h2>
+
+      <form action="/admin/blog/crear" method="POST" class="admin-form" aria-labelledby="crear-blog-titulo">
+        <label>Título</label>
+        <input type="text" name="titulo" required aria-required="true">
+
+        <label>Slug (URL)</label>
+        <input type="text" name="slug" required aria-required="true" placeholder="mi-primer-post">
+
+        <label>Contenido</label>
+        <textarea name="contenido" rows="8" required aria-required="true"></textarea>
+
+        <label>URL de imagen (opcional)</label>
+        <input type="text" name="imagen">
+
+        <button class="btn-primary">Crear post</button>
+      </form>
+
+    <% } %>
+
+    <!-- Editar un post del blog -->
+    <% if (vista === "editar-blog") { %>
+
+      <h2 id="editar-blog-titulo">Editar post</h2>
+
+      <form action="/admin/blog/editar/<%= post._id %>" method="POST" class="admin-form" aria-labelledby="editar-blog-titulo">
+
+        <label>Título</label>
+        <input type="text" name="titulo" value="<%= post.titulo %>" required aria-required="true">
+
+        <label>Slug (URL)</label>
+        <input type="text" name="slug" value="<%= post.slug %>" required aria-required="true">
+
+        <label>Contenido</label>
+        <textarea name="contenido" rows="10" required aria-required="true"><%= post.contenido %></textarea>
+
+        <label>URL de imagen</label>
+        <input type="text" name="imagen" value="<%= post.imagen %>">
+
+        <button class="btn-primary">Guardar cambios</button>
+      </form>
+
+    <% } %>
+
+    <!-- Gestionar comentaris del blog -->
+    <% if (vista === "comentarios-blog") { %>
+
+      <h2 id="comentarios-blog-titulo">Comentarios del post: "<%= post.titulo %>"</h2>
+
+      <% if (post.comentarios.length === 0) { %>
+        <p role="status">No hay comentarios.</p>
+      <% } %>
+
+      <table class="admin-table" role="table" aria-labelledby="comentarios-blog-titulo">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Comentario</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% post.comentarios.forEach(com => { %>
+            <tr>
+              <td><%= com.autor.nombre %></td>
+              <td><%= com.contenido %></td>
+              <td><%= com.fecha.toLocaleDateString() %></td>
+
+              <td>
+                <form action="/admin/blog/comentarios/eliminar/<%= post._id %>/<%= com._id %>" method="POST">
+                  <button onclick="return confirm('¿Eliminar comentario?')" class="btn-small btn-danger" aria-label="Eliminar comentario de <%= com.autor.nombre %>">
+                    Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+    <% } %>
+
+    <!--Gestionar sol·licituds de contacte-->
+    <% if (vista === "contacto") { %>
+
+      <h2 id="tabla-contacto-titulo">Solicitudes de contacto</h2>
+
+      <table class="admin-table" role="table" aria-labelledby="tabla-contacto-titulo">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Asunto</th>
+            <th>Mensaje</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Respuesta</th>
+            <th>Eliminar</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% solicitudes.forEach(s => { %>
+            <tr>
+              <td><%= s.nombre %></td>
+              <td><%= s.email %></td>
+              <td><%= s.asunto %></td>
+              <td><%= s.mensaje %></td>
+              <td><%= s.fecha.toLocaleDateString() %></td>
+              <td><%= s.estado %></td>
+              <td>
+                <a href="/admin/contactanos/responder/<%= s._id %>" class="btn-small" aria-label="Responder a <%= s.nombre %>">Responder</a>
+                <form action="/admin/contactanos/eliminar/<%= s._id %>" method="POST" style="display:inline;">
+                  <button class="btn-small btn-danger" onclick="return confirm('¿Seguro que deseas eliminar esta solicitud?');">
+                    Eliminar
+                  </button>
+                </form>
+              </td>
+            
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+    <% } %>
+
+    <!--Respondre sol·licituds de contacte-->
+    <% if (vista === "responder-contacto") { %>
+
+      <h2 id="responder-contacto-titulo">Responder solicitud de contacto</h2>
+
+      <div class="admin-card">
+        <p><strong>Nombre:</strong> <%= solicitud.nombre %></p>
+        <p><strong>Email:</strong> <%= solicitud.email %></p>
+        <p><strong>Asunto:</strong> <%= solicitud.asunto %></p>
+        <p><strong>Mensaje:</strong> <%= solicitud.mensaje %></p>
+
+        <form action="/admin/contactanos/responder/<%= solicitud._id %>" method="POST" class="admin-form">
+          <label>Tu respuesta:</label>
+          <textarea name="respuesta" required><%= solicitud.respuesta %></textarea>
+
+          <button class="btn-primary">Enviar respuesta</button>
+        </form>
+      </div>
+
+    <% } %>
+
+    <!-- Casos d'èxit -->
+    <% if (vista === "casos-exito") { %>
+
+      <h2 id="tabla-casos-exito">Casos de éxito</h2>
+
+      <a class="btn-primary"
+        href="/admin/casos-exito/crear"
+        aria-label="Crear nuevo caso de éxito">
+        Crear nuevo caso
+      </a>
+
+      <table class="admin-table" role="table" aria-labelledby="tabla-casos-exito">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% casos.forEach(c => { %>
+            <tr>
+              <td><%= c.titulo %></td>
+              <td><%= c.fecha.toLocaleDateString() %></td>
+              <td>
+                <a href="/admin/casos-exito/editar/<%= c._id %>"
+                  class="btn-small">
+                  Editar
+                </a>
+
+                <form action="/admin/casos-exito/eliminar/<%= c._id %>"
+                      method="POST"
+                      style="display:inline;">
+                  <button class="btn-small btn-danger"
+                          onclick="return confirm('¿Eliminar este caso de éxito?')">
+                    Eliminar
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+    <% } %>
+
+    <!--Crear un cas d'èxit-->
+    <% if (vista === "crear-caso-exito") { %>
+
+      <h2>Crear caso de éxito</h2>
+
+      <form action="/admin/casos-exito/crear"
+            method="POST"
+            class="admin-form">
+
+        <label>Título</label>
+        <input type="text" name="titulo" required>
+
+        <label>Resumen</label>
+        <textarea name="resumen" rows="3" required></textarea>
+
+        <label>Contenido</label>
+        <textarea name="contenido" rows="8" required></textarea>
+
+        <label>Imagen (URL)</label>
+        <input type="text" name="imagen">
+
+        <button class="btn-primary">Crear caso</button>
+      </form>
+
+    <% } %>
+
+    <!--Editar un cas d'èxit-->
+    <% if (vista === "editar-caso-exito") { %>
+
+      <h2>Editar Caso de Éxito</h2>
+      
+      <form action="/admin/casos-exito/editar/<%= caso._id %>" method="POST" class="admin-form">
+        <label>Título *</label>
+        <input 
+          type="text" 
+          name="titulo" 
+          value="<%= caso.titulo %>" 
+          required
+        >
+
+        <label>Descripción corta *</label>
+        <textarea 
+          name="descripcionCorta" 
+          rows="3" 
+          required><%= caso.descripcionCorta %></textarea>
+        <small>Máximo 150 caracteres (aparece en las tarjetas)</small>
+
+        <label>Descripción larga *</label>
+        <textarea 
+          name="descripcionLarga" 
+          rows="8" 
+          required><%= caso.descripcionLarga %></textarea>
+
+        <label>URL o ID de YouTube (opcional)</label>
+        <input 
+          type="text" 
+          name="videoYoutube" 
+          value="<%= caso.videoYoutube || '' %>"
+          placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        >
+        <small>Formatos: URL completa, youtu.be, o solo el ID del video</small>
+
+        <button class="btn-primary">Guardar cambios</button>
+      </form>
+
+    <% } %>
+
+
+  </div>
+</div>
+
+<%- include("layout/footer") %>

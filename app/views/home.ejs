@@ -1,0 +1,137 @@
+<%- include("layout/header") %>
+
+<!-- HERO / BANNER -->
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero-content">
+    <h2 id="hero-titulo">Soluciones Digitales</h2>
+    <p>Empresa especializada en marketing digital y gestión de redes</p>
+    <div class="hero-buttons">
+      <a href="/servicios" class="btn-principal">Descubre nuestros servicios</a>
+      <a href="#quien-somos" class="btn-secundario">Conócenos</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- QUIÉNES SOMOS -->
+<section class="quien-somos" id="quien-somos" aria-labelledby="quien-somos-titulo">
+  <div class="contenedor">
+    <h2 id="quien-somos-titulo">¿Quiénes somos?</h2>
+    <div class="quien-somos-contenido">
+      <div class="quien-somos-imagen">
+        <img 
+          src="/img/foto-quien-somos.jpg" 
+          alt="Equipo de Alba CreativeLab trabajando en estrategias de marketing digital en la oficina"
+        />
+      </div>
+      
+      <div class="quien-somos-texto">
+        <p>
+          Somos una agencia de marketing digital enfocada en ayudar a empresas a crecer
+          en el entorno online. Nuestro equipo combina creatividad, estrategia y tecnología
+          para ofrecer soluciones personalizadas que generan resultados reales.
+        </p>
+        <p>
+          Con años de experiencia en el sector, nos especializamos en transformar la 
+          presencia digital de nuestros clientes, creando estrategias efectivas que 
+          impulsan el crecimiento y la visibilidad de sus marcas.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NUESTROS SERVICIOS -->
+<section class="servicios-home" aria-labelledby="servicios-home-titulo">
+  <div class="contenedor">
+    <h2 id="servicios-home-titulo">Servicios Destacados</h2>
+    <div class="lista-servicios-home" role="list">
+      <% if (servicios && servicios.length > 0) { %>
+        <% servicios.forEach((servicio, index) => { %>
+          <article role="listitem">
+            <div class="servicio-icono" aria-hidden="true">
+              <!-- logos-->
+              <% if (index === 0) { %>
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              <% } else if (index === 1) { %>
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 5 4 4"></path>
+                  <path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"></path>
+                  <path d="m8 6 2-2"></path>
+                  <path d="m2 22 5.5-1.5L21.17 6.83a2.82 2.82 0 0 0-4-4L3.5 16.5Z"></path>
+                  <path d="m18 16 2-2"></path>
+                  <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"></path>
+                </svg>
+              <% } else if (index === 2) { %>
+                <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+              <% } %>
+            </div>
+            <h3><%= servicio.nombre %></h3>
+            <p><%= servicio.descripcion %></p>
+            <a href="/servicios/<%= servicio.idNumerico %>" aria-label="Ver más información sobre <%= servicio.nombre %>">Ver más</a>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <p role="status">No hay servicios disponibles en este momento.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+
+<!-- CASOS DE ÉXITO -->
+<section class="exitos-home" aria-labelledby="exitos-home-titulo">
+  <div class="contenedor">
+    <h2 id="exitos-home-titulo">Casos de Éxito</h2>
+    <div class="casos-exito-home" role="list">
+      <% if (exitos && exitos.length > 0) { %>
+        <% exitos.forEach(function(caso, index) { %>
+          <% 
+            var numeroImagen = (index % 3) + 1;
+          %>
+          <div class="caso-card" role="listitem">
+            <img src="/img/caso-<%= numeroImagen %>.jpg" alt="Imagen representativa del caso de éxito <%= caso.titulo %>">
+            <h3><%= caso.titulo %></h3>
+            <p><%= caso.descripcionCorta %></p>
+            <a href="/casos-exito/<%= caso.slug %>" aria-label="Ver más información sobre el caso <%= caso.titulo %>">Ver más</a>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <p role="status">No hay casos de éxito disponibles en este momento.</p>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+
+<!-- BLOG -->
+<section class="blog-home" aria-labelledby="blog-home-titulo">
+  <div class="contenedor">
+    <h2 id="blog-home-titulo">Últimos Artículos</h2>
+    <div class="lista-articulos" role="list">
+      <% if (blog && blog.length > 0) { %>
+        <% blog.forEach(post => { %>
+          <article role="listitem">
+            <h3><a href="/blog/<%= post.slug %>" aria-label="Leer artículo: <%= post.titulo %>"><%= post.titulo %></a></h3>
+            <p><%= post.resumen %></p>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <p role="status">No hay artículos disponibles en este momento.</p>
+      <% } %>
+    </div>
+    <a href="/blog" class="btn-secundario">Ver todos los artículos</a>
+  </div>
+</section>
+
+
+<%- include("layout/footer") %>

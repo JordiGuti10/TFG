@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="<%= htmlLang %>" dir="<%= dir %>">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alba Marketing</title>
+
+  <% if (typeof css !== "undefined") { %>
+    <link rel="stylesheet" href="<%= css %>" />
+  <% } %>
+  <link rel="stylesheet" href="/css/estilos.css" />
+  <link rel="stylesheet" href="/css/modosAcc.css" />
+
+  <!-- Exportar preferencies del usuari al frontend -->
+  <script>
+    window.usuarioPreferencias = <%- JSON.stringify(usuario && usuario.preferenciasAccesibilidad ? usuario.preferenciasAccesibilidad : {}) %>;
+    window.usuarioLogueado = <%= usuario ? 'true' : 'false' %>;
+  </script>
+</head>
+
+<body
+  class="<%= accesibilidad && accesibilidad.textoGrande ? 'texto-grande' : '' %> 
+         <%= accesibilidad && accesibilidad.altoContraste ? 'alto-contraste' : '' %>"
+  data-theme="<%= accesibilidad && accesibilidad.colorTheme ? accesibilidad.colorTheme : 'oscuro' %>"
+>
+
+  <!-- SKIP LINK (per saltar directament al main i no haver de fer tab per tot el header) -->
+  
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- HEADER -->
+  <header role="banner">
+    <h1>Alba CreatibeLab</h1>
+
+    <nav class="nav-derecha" role="navigation" aria-label="Navegación principal">
+      <a href="/">Inicio</a>
+      <a href="/servicios">Servicios</a>
+      <a href="/casos-exito">Casos de éxito</a>
+      <a href="/blog">Blog</a>
+      <a href="/contactanos">Contáctanos</a>
+
+      <!-- Menú usuari -->
+      <div class="user-menu-container">
+        <button 
+          class="user-menu-button" 
+          id="user-menu-toggle" 
+          aria-haspopup="true" 
+          aria-controls="user-menu-dropdown"
+          aria-expanded="false"
+        >
+          <% if (usuario) { %>
+            <%= usuario.nombre %> ▾
+          <% } else { %>
+            Usuario ▾
+          <% } %>
+        </button>
+
+        <div 
+          class="user-menu-dropdown" 
+          id="user-menu-dropdown" 
+          hidden 
+          role="menu" 
+          aria-label="Opciones de usuario"
+        >
+          <% if (!usuario) { %>
+            <a role="menuitem" href="/registro">Registrarse</a>
+            <a role="menuitem" href="/login">Iniciar sesión</a>
+          <% } else { %>
+            <a role="menuitem" href="/perfil">Mi perfil</a>
+            <a role="menuitem" href="/logout">Cerrar sesión</a>
+          <% } %>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  
+  <!-- Botó accessibilitat -->
+  <button
+    id="abrir-accesibilidad"
+    aria-haspopup="dialog"
+    aria-controls="modal-accesibilidad"
+    aria-expanded="false"
+    aria-label="Abrir menú de accesibilidad"
+    title="Accesibilidad"
+  >
+    <img src="/img/logo-acc.jpg" />
+  </button>
+
+  <!-- BODY -->
+  <main id="contenido-principal" tabindex="-1">

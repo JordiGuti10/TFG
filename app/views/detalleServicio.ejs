@@ -1,0 +1,60 @@
+<%- include("layout/header") %>
+
+<section class="detalle-servicio-wrapper" aria-labelledby="detalle-servicio-titulo">
+  <div class="detalle-servicio">
+    <div class="detalle-header">
+      <div class="detalle-icono" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v6l4 2"></path>
+        </svg>
+      </div>
+      <h2 id="detalle-servicio-titulo"><%= servicio.nombre %></h2>
+    </div>
+    
+    <div class="detalle-contenido" role="region" aria-label="Descripción del servicio">
+      <p><%= servicio.descripcion2 %></p>
+      
+      <div class="detalle-precio">
+        <span class="precio-label">Precio estimado:</span>
+        <span class="precio-valor"><%= servicio.precio %> €</span>
+      </div>
+    </div>
+
+    <a href="/servicios" class="btn-volver" aria-label="Volver a la lista de servicios">
+      <span aria-hidden="true">←</span> Volver a servicios
+    </a>
+
+    <!--si l'usuari està registrat té l'opció de sol·licitar el servei-->
+    <% if (usuario && usuario.rol === "cliente") { %>
+      <div class="solicitud-wrapper" role="region" aria-labelledby="solicitud-titulo">
+        <div class="solicitud-header">
+          <h3 id="solicitud-titulo">Solicitar este servicio</h3>
+          <p>Cuéntanos qué necesitas y nos pondremos en contacto contigo</p>
+        </div>
+
+        <form 
+          action="/servicios/<%= servicio._id %>/solicitar" 
+          method="POST" 
+          class="solicitud-form" 
+          aria-labelledby="solicitud-titulo">
+          
+          <label for="descripcion-servicio">Describe tu necesidad:</label> 
+          <textarea 
+            id="descripcion-servicio" 
+            name="descripcion" 
+            required 
+            aria-required="true"
+            placeholder="Explícanos qué necesitas para tu proyecto..."></textarea> 
+          
+          <button type="submit" class="btn-primary">
+            Enviar solicitud
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include("layout/footer") %>

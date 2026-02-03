@@ -1,0 +1,1251 @@
+/* =====================================
+  DALTONISME
+===================================== */
+
+body.modo-daltonismo {
+  --color-primario: #0077DD !important;      
+  --color-secundario: #FFB000 !important;  
+  --color-exito: #0099FF !important;         
+  --color-error: #FF6B00 !important;      
+  --color-advertencia: #FFD700 !important;   
+  --color-info: #00BFFF !important;          
+  --color-neutro: #666666 !important;       
+}
+
+body.modo-daltonismo {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+body.modo-daltonismo h1,
+body.modo-daltonismo h2,
+body.modo-daltonismo h3,
+body.modo-daltonismo h4,
+body.modo-daltonismo h5,
+body.modo-daltonismo h6 {
+  color: #0066CC !important;  
+  font-weight: bold !important;
+}
+
+body.modo-daltonismo p,
+body.modo-daltonismo span,
+body.modo-daltonismo li {
+  color: #000000 !important;
+}
+
+/* enllaços sempre subratllats */
+body.modo-daltonismo a {
+  color: #0077DD !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important; 
+  font-weight: 600 !important;
+  position: relative !important;
+}
+
+
+body.modo-daltonismo a:hover,
+body.modo-daltonismo a:focus {
+  color: #000000 !important; 
+  background-color: #FFB000 !important; 
+  outline: 4px solid #FF9900 !important; 
+  outline-offset: 2px !important;
+  text-decoration: none !important; 
+  padding: 4px 8px !important; 
+  border-radius: 4px !important;
+}
+
+body.modo-daltonismo header {
+  background: #0066CC !important;
+  border-bottom: 5px solid #FFB000 !important; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important; 
+}
+
+body.modo-daltonismo header h1 {
+  color: #FFFFFF !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3) !important; 
+}
+
+body.modo-daltonismo nav a {
+  color: #FFFFFF !important;
+  border: 2px solid transparent !important;
+  text-decoration: none !important;
+  padding: 8px 16px !important; 
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+}
+
+body.modo-daltonismo nav a:hover,
+body.modo-daltonismo nav a:focus {
+  color: #000000 !important; 
+  border: 3px solid #FFB000 !important; 
+  background: #FFB000 !important;
+  text-decoration: none !important;
+}
+
+/* botons */
+body.modo-daltonismo button,
+body.modo-daltonismo .btn-primary,
+body.modo-daltonismo .btn {
+  background: #0077DD !important;
+  color: #FFFFFF !important;
+  border: 4px solid #0055AA !important; 
+  font-weight: bold !important;
+  text-decoration: none !important;
+  padding: 12px 24px !important; 
+  font-size: 1.1rem !important; 
+  border-radius: 8px !important;
+}
+
+body.modo-daltonismo button:hover,
+body.modo-daltonismo .btn-primary:hover,
+body.modo-daltonismo .btn:hover {
+  background: #FFB000 !important;
+  color: #000000 !important;
+  border: 3px solid #FF9900 !important;
+  transform: translateY(-2px) !important;
+}
+
+/* formularis i inputs */
+body.modo-daltonismo input,
+body.modo-daltonismo textarea,
+body.modo-daltonismo select {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 3px solid #0077DD !important;
+  padding: 12px !important; 
+  font-size: 1.05rem !important; 
+}
+
+body.modo-daltonismo input:focus,
+body.modo-daltonismo textarea:focus,
+body.modo-daltonismo select:focus {
+  outline: 5px solid #FFB000 !important;
+  outline-offset: 3px !important; 
+  border-color: #FFB000 !important;
+  background: #FFFEF0 !important; 
+}
+
+body.modo-daltonismo input::placeholder,
+body.modo-daltonismo textarea::placeholder {
+  color: #666666 !important;
+}
+
+body.modo-daltonismo input:invalid,
+body.modo-daltonismo textarea:invalid {
+  border-color: #FF6B00 !important;
+  background: #FFF4E6 !important;
+}
+
+body.modo-daltonismo input:valid {
+  border-color: #0099FF !important;
+  background: #F0F9FF !important;
+}
+
+body.modo-daltonismo .servicio,
+body.modo-daltonismo .caso-card,
+body.modo-daltonismo .perfil-card,
+body.modo-daltonismo .detalle-servicio {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 5px solid #0077DD !important; 
+  border: 4px solid #0077DD !important;
+  box-shadow: 0 4px 12px rgba(0, 119, 221, 0.3) !important;
+}
+
+body.modo-daltonismo .servicio:hover,
+body.modo-daltonismo .caso-card:hover {
+  border-color: #FFB000 !important;
+  box-shadow: 0 6px 16px rgba(255, 176, 0, 0.4) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* taules */
+body.modo-daltonismo table,
+body.modo-daltonismo .admin-table {
+  border: 3px solid #0077DD !important;
+}
+
+body.modo-daltonismo th,
+body.modo-daltonismo td {
+  border: 2px solid #0077DD !important;
+  color: #000000 !important;
+  padding: 14px !important; 
+  background: #FFFFFF !important;
+}
+
+body.modo-daltonismo th {
+  background: #0077DD !important; 
+  color: #FFFFFF !important; 
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+body.modo-daltonismo tr:hover {
+  background: #FFF8DC !important;
+}
+
+/* footer */
+body.modo-daltonismo footer {
+  background: #0066CC !important;
+  color: #FFFFFF !important;
+  border-top: 4px solid #FFB000 !important;
+}
+
+body.modo-daltonismo footer a {
+  color: #FFB000 !important;
+}
+
+
+body.modo-daltonismo .hero {
+  background: linear-gradient(135deg, #0066CC 0%, #0099FF 100%) !important;
+  border: 6px solid #FFB000 !important;
+}
+
+body.modo-daltonismo .hero::after {
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+body.modo-daltonismo .hero-content h2,
+body.modo-daltonismo .hero-content p {
+  color: #FFFFFF !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.modo-daltonismo .hero-buttons .btn-principal {
+  background: #FFB000 !important;
+  color: #000000 !important;
+  border: 3px solid #FF9900 !important;
+}
+
+body.modo-daltonismo .hero-buttons .btn-secundario {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #0066CC !important;
+  border: 3px solid #FFFFFF !important;
+}
+
+/* estats */
+body.modo-daltonismo .exito,
+body.modo-daltonismo .success {
+  background: #E6F7FF !important;
+  color: #0066CC !important;
+  border: 4px solid #0099FF !important; 
+  padding: 16px !important; 
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  position: relative !important;
+  padding-left: 50px !important; 
+}
+
+body.modo-daltonismo .error,
+body.modo-daltonismo .danger {
+  background: #FFF4E6 !important;
+  color: #CC5500 !important;
+  border: 3px solid #FF6B00 !important;
+  padding: 12px !important;
+  border-radius: 6px !important;
+}
+
+/* menú desplegable */
+body.modo-daltonismo .user-menu-dropdown {
+  background: #FFFFFF !important;
+  border: 4px solid #0077DD !important;
+}
+
+body.modo-daltonismo .user-menu-dropdown a {
+  color: #000000 !important;
+  border-bottom: 3px solid #E6F2FF !important; 
+  padding: 14px !important; 
+}
+
+body.modo-daltonismo .user-menu-dropdown a:hover {
+  background: #FFB000 !important;
+  color: #000000 !important;
+  padding-left: 20px !important; 
+}
+
+/* focus visible */
+body.modo-daltonismo *:focus {
+  outline: 4px solid #FFB000 !important;
+  outline-offset: 3px !important;
+}
+
+/* botó accessibilitat */
+body.modo-daltonismo #abrir-accesibilidad {
+  background: #0077DD !important;
+  color: #FFFFFF !important;
+  border: 3px solid #FFB000 !important;
+}
+
+body.modo-daltonismo #abrir-accesibilidad:hover {
+  background: #FFB000 !important;
+  color: #000000 !important;
+}
+
+body.modo-daltonismo .modal {
+  background: rgba(0, 102, 204, 0.7) !important;
+}
+
+
+/* protegir el modal */
+body.modo-daltonismo #modal-accesibilidad {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+body.modo-daltonismo .modal-contenido {
+  background: white !important;
+  color: #333 !important;
+  border: 3px solid #0077DD !important;
+}
+
+body.modo-daltonismo #modal-accesibilidad h2,
+body.modo-daltonismo #modal-accesibilidad h3,
+body.modo-daltonismo #modal-accesibilidad p,
+body.modo-daltonismo #modal-accesibilidad label {
+  color: #333 !important;
+}
+
+body.modo-daltonismo #modal-accesibilidad button {
+  background: #0077ff !important;
+  color: white !important;
+  border: none !important;
+}
+
+body.modo-daltonismo #modal-accesibilidad a {
+  text-decoration: underline !important;
+}
+
+
+
+
+/* =====================================
+  DISLEXIA
+===================================== */
+
+body.modo-dislexia {
+  font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif !important;
+  background: #FFFFFF !important;
+  color: #1E293B !important; 
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.12em !important;
+  line-height: 1.9 !important; 
+  
+  text-align: left !important;
+}
+
+body.modo-dislexia * {
+  font-family: 'Comic Sans MS' !important;
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.12em !important;
+}
+
+body.modo-dislexia h1,
+body.modo-dislexia h2,
+body.modo-dislexia h3,
+body.modo-dislexia h4,
+body.modo-dislexia h5,
+body.modo-dislexia h6 {
+  color: #1E293B !important;
+  line-height: 1.6 !important;
+  margin-bottom: 1.5rem !important;
+  font-weight: bold !important;
+  text-align: left !important;
+}
+
+
+body.modo-dislexia p {
+  line-height: 2 !important;
+  margin-bottom: 1.8rem !important;
+  max-width: 70ch !important;
+  text-align: left !important;
+  color: #475569 !important; 
+  font-size: 1.1rem !important;
+}
+
+body.modo-dislexia span,
+body.modo-dislexia li,
+body.modo-dislexia label {
+  line-height: 1.9 !important;
+  color: #1E293B !important;
+}
+
+body.modo-dislexia a {
+  color: #2563EB !important; 
+  text-decoration: underline !important;
+  text-underline-offset: 0.3em !important;
+  font-weight: 600 !important;
+}
+
+body.modo-dislexia a:hover,
+body.modo-dislexia a:focus {
+  color: #1D4ED8 !important;
+  background: #EFF6FF !important; 
+  padding: 2px 4px !important;
+  border-radius: 4px !important;
+}
+
+body.modo-dislexia header {
+  background: #F8FAFC !important; 
+  color: #1E293B !important;
+  border-bottom: 2px solid #E2E8F0 !important;
+}
+
+body.modo-dislexia header h1 {
+  color: #1E293B !important;
+}
+
+body.modo-dislexia nav a {
+  color: #475569 !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+}
+
+body.modo-dislexia nav a:hover,
+body.modo-dislexia nav a:focus {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+  text-decoration: underline !important;
+}
+
+/* botons */
+body.modo-dislexia button,
+body.modo-dislexia .btn-primary,
+body.modo-dislexia .btn {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  border: 2px solid #2563EB !important;
+  font-weight: 600 !important;
+  font-size: 1.05rem !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  letter-spacing: 0.02em !important;
+}
+
+body.modo-dislexia button:hover,
+body.modo-dislexia .btn-primary:hover,
+body.modo-dislexia .btn:hover {
+  background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* formularis i inputs */
+body.modo-dislexia input,
+body.modo-dislexia textarea,
+body.modo-dislexia select {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 2px solid #E2E8F0 !important;
+  padding: 12px !important;
+  font-size: 1.05rem !important;
+  line-height: 1.7 !important;
+  border-radius: 6px !important;
+}
+
+body.modo-dislexia input:focus,
+body.modo-dislexia textarea:focus,
+body.modo-dislexia select:focus {
+  outline: 3px solid #93C5FD !important;
+  outline-offset: 0px !important;
+  border-color: #2563EB !important;
+}
+
+body.modo-dislexia input::placeholder,
+body.modo-dislexia textarea::placeholder {
+  color: #94A3B8 !important;
+  font-style: normal !important;
+}
+
+body.modo-dislexia .servicio,
+body.modo-dislexia .caso-card,
+body.modo-dislexia .perfil-card,
+body.modo-dislexia .detalle-servicio,
+body.modo-dislexia .lista-articulos article {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 2px solid #E2E8F0 !important;
+  border-radius: 12px !important;
+  padding: 2rem !important;
+  line-height: 1.9 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.modo-dislexia .servicio:hover,
+body.modo-dislexia .caso-card:hover {
+  border-color: #2563EB !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15) !important;
+  transform: translateY(-2px) !important;
+}
+
+
+/* taules */
+body.modo-dislexia table,
+body.modo-dislexia .admin-table {
+  border: 2px solid #E2E8F0 !important;
+  border-collapse: separate !important;
+  border-spacing: 3px !important;
+}
+
+body.modo-dislexia th,
+body.modo-dislexia td {
+  border: 1px solid #E2E8F0 !important;
+  color: #1E293B !important;
+  background: #FFFFFF !important;
+  padding: 14px !important;
+  line-height: 1.8 !important;
+  text-align: left !important;
+}
+
+body.modo-dislexia th {
+  background: #F8FAFC !important;
+  color: #1E293B !important;
+  font-weight: bold !important;
+}
+
+body.modo-dislexia tr:hover {
+  background: #F8FAFC !important;
+}
+
+/* llistes */
+body.modo-dislexia ul,
+body.modo-dislexia ol {
+  padding-left: 2.5rem !important;
+  line-height: 2.2 !important;
+}
+
+body.modo-dislexia ul li {
+  list-style-type: disc !important;
+  margin-bottom: 1rem !important;
+}
+
+body.modo-dislexia ol li {
+  list-style-type: decimal !important;
+  margin-bottom: 1rem !important;
+}
+
+body.modo-dislexia footer {
+  background: #F8FAFC !important;
+  color: #475569 !important;
+  border-top: 2px solid #E2E8F0 !important;
+  padding: 2rem !important;
+  line-height: 1.8 !important;
+}
+
+body.modo-dislexia .hero {
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%) !important;
+  border: 2px solid #E2E8F0 !important;
+}
+
+body.modo-dislexia .hero::after {
+  background: rgba(30, 41, 59, 0.05) !important;
+}
+
+body.modo-dislexia .hero-content h2,
+body.modo-dislexia .hero-content p {
+  color: #1E293B !important;
+  text-shadow: none !important;
+  line-height: 1.7 !important;
+}
+
+body.modo-dislexia .hero-buttons .btn-principal {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+body.modo-dislexia .hero-buttons .btn-secundario {
+  background: #FFFFFF !important;
+  color: #2563EB !important;
+  border: 2px solid #2563EB !important;
+}
+
+/* menu desplegable */
+body.modo-dislexia .user-menu-dropdown {
+  background: #FFFFFF !important;
+  border: 2px solid #E2E8F0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.modo-dislexia .user-menu-dropdown a {
+  color: #1E293B !important;
+  padding: 12px 16px !important;
+  line-height: 1.7 !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+}
+
+body.modo-dislexia .user-menu-dropdown a:hover {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+}
+
+body.modo-dislexia *:focus {
+  outline: 3px solid #93C5FD !important;
+  outline-offset: 2px !important;
+}
+
+/* botó accessibilitat */
+body.modo-dislexia #abrir-accesibilidad {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  border: 2px solid #1D4ED8 !important;
+  font-size: 28px !important;
+}
+
+body.modo-dislexia #abrir-accesibilidad:hover {
+  background: #1D4ED8 !important;
+}
+
+body.modo-dislexia .modal {
+  background: rgba(30, 41, 59, 0.7) !important;
+}
+
+body.modo-dislexia .contacto-container {
+  background: #FFFFFF !important;
+  border: 2px solid #E2E8F0 !important;
+  color: #1E293B !important;
+}
+
+body.modo-dislexia .contacto-container h1 {
+  color: #1E293B !important;
+}
+
+body.modo-dislexia .contacto-container p {
+  color: #475569 !important;
+}
+
+/* perfil admin i usuari */
+body.modo-dislexia .admin-container,
+body.modo-dislexia .perfil-card {
+  background: #FFFFFF !important;
+  border: 2px solid #E2E8F0 !important;
+}
+
+body.modo-dislexia .admin-menu {
+  border-right: 2px solid #E2E8F0 !important;
+}
+
+body.modo-dislexia .admin-menu a {
+  color: #475569 !important;
+}
+
+body.modo-dislexia .admin-menu a.active {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+body.modo-dislexia .admin-menu a:hover {
+  background: #EFF6FF !important;
+  color: #2563EB !important;
+}
+
+/* serveis / blog de home */
+body.modo-dislexia .servicios-home,
+body.modo-dislexia .blog-home {
+  background: #F8FAFC !important;
+}
+
+/* protecció del modal */
+body.modo-dislexia #modal-accesibilidad {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+body.modo-dislexia .modal-contenido {
+  background: white !important;
+  color: #333 !important;
+  border: 3px solid #D4C4A8 !important;
+  font-family: Arial, sans-serif !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  line-height: 1.5 !important;
+}
+
+body.modo-dislexia #modal-accesibilidad h2,
+body.modo-dislexia #modal-accesibilidad h3,
+body.modo-dislexia #modal-accesibilidad p,
+body.modo-dislexia #modal-accesibilidad label,
+body.modo-dislexia #modal-accesibilidad span {
+  color: #333 !important;
+  font-family: Arial, sans-serif !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  line-height: 1.5 !important;
+}
+
+body.modo-dislexia #modal-accesibilidad button {
+  background: #0077ff !important;
+  color: white !important;
+  border: none !important;
+  font-family: Arial, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+
+body.modo-dislexia .hero-content,
+body.modo-dislexia .quien-somos,
+body.modo-dislexia .servicios-home h2 {
+  text-align: center !important;
+  margin-left: 2rem !important;
+}
+
+body.modo-dislexia .servicios-hero h2 {
+  color: #FFFFFF !important; 
+  text-align: center !important;
+  margin-left: 0 !important; 
+}
+
+body.modo-dislexia .servicios-hero {
+  width: 100vw !important;
+  position: relative !important;
+  left: 50% !important;
+  right: 50% !important;
+  margin-left: -50vw !important;
+  margin-right: -50vw !important;
+  padding: 4rem 2rem !important;
+  text-align: center !important; 
+}
+
+body.modo-dislexia section {
+  padding: 3rem 2rem !important;
+}
+
+body.modo-dislexia main {
+  max-width: none !important;
+  margin: 0 3rem !important;
+}
+
+body.modo-dislexia .lista-servicios,
+body.modo-dislexia .lista-articulos {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+  gap: 2.5rem !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body.modo-dislexia .servicio,
+body.modo-dislexia article {
+  width: 100% !important;
+  max-width: 100% !important;  
+  box-sizing: border-box !important;
+  overflow: hidden !important; 
+}
+
+@media (min-width: 1200px) {
+  body.modo-dislexia .lista-servicios {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+
+
+
+
+/* =====================================
+  SENSIBILITAT A LA LLUM
+===================================== */
+
+body.modo-sensibilidad-luz {
+  background: #2E3440 !important;
+  color: #D8DEE9 !important;
+  font-size: 17px !important;
+  line-height: 1.7 !important;
+  animation-duration: 0.4s !important;
+  transition-duration: 0.4s !important;
+}
+
+body.modo-sensibilidad-luz h1 {
+  font-size: 2.2rem !important;
+  color: #ECEFF4 !important;
+  font-weight: 600 !important;
+  margin-bottom: 1.5rem !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.modo-sensibilidad-luz h2 {
+  font-size: 1.9rem !important;
+  color: #E5E9F0 !important;
+  font-weight: 600 !important;
+  margin-bottom: 1.2rem !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.modo-sensibilidad-luz h3 {
+  font-size: 1.6rem !important;
+  color: #E5E9F0 !important;
+  font-weight: 600 !important;
+  margin-bottom: 1rem !important;
+}
+
+body.modo-sensibilidad-luz h4,
+body.modo-sensibilidad-luz h5,
+body.modo-sensibilidad-luz h6 {
+  font-size: 1.4rem !important;
+  color: #E5E9F0 !important;
+  font-weight: 600 !important;
+}
+
+body.modo-sensibilidad-luz p,
+body.modo-sensibilidad-luz span,
+body.modo-sensibilidad-luz li,
+body.modo-sensibilidad-luz label {
+  color: #D8DEE9 !important;
+  line-height: 1.7 !important;
+}
+
+body.modo-sensibilidad-luz li {
+  margin-bottom: 0.5rem !important;
+}
+
+body.modo-sensibilidad-luz ul li::marker,
+body.modo-sensibilidad-luz ol li::marker {
+  color: #88C0D0 !important;
+}
+
+/* enllaços */
+body.modo-sensibilidad-luz a {
+  color: #88C0D0 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 2px !important;
+  transition: all 0.3s ease !important;
+}
+
+body.modo-sensibilidad-luz a:hover,
+body.modo-sensibilidad-luz a:focus {
+  color: #A3BE8C !important;
+  background: #3B4252 !important;
+  padding: 4px 6px !important; 
+  border-radius: 4px !important;
+  outline: 2px solid #88C0D0 !important;
+  outline-offset: 2px !important;
+}
+
+body.modo-sensibilidad-luz a:visited {
+  color: #B48EAD !important;
+}
+
+body.modo-sensibilidad-luz header {
+  background: #3B4252 !important;
+  border-bottom: 2px solid #4C566A !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.modo-sensibilidad-luz header h1 {
+  color: #ECEFF4 !important;
+}
+
+body.modo-sensibilidad-luz nav a {
+  color: #D8DEE9 !important;
+  text-decoration: none !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+body.modo-sensibilidad-luz nav a:hover,
+body.modo-sensibilidad-luz nav a:focus { 
+  background: #434C5E !important;
+  color: #ECEFF4 !important;
+}
+
+/* botons */
+body.modo-sensibilidad-luz button,
+body.modo-sensibilidad-luz .btn-primary,
+body.modo-sensibilidad-luz .btn {
+  background: #5E81AC !important;
+  color: #ECEFF4 !important;
+  border: 2px solid #5E81AC !important;
+  font-weight: 500 !important;
+  padding: 10px 20px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 3px 8px rgba(94, 129, 172, 0.2) !important;
+}
+
+body.modo-sensibilidad-luz button:hover,
+body.modo-sensibilidad-luz .btn:hover {
+  background: #81A1C1 !important;
+  border-color: #81A1C1 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 12px rgba(129, 161, 193, 0.25) !important;
+}
+
+body.modo-sensibilidad-luz button:focus,
+body.modo-sensibilidad-luz .btn:focus {
+  outline: 3px solid #88C0D0 !important;
+  outline-offset: 2px !important;
+}
+
+body.modo-sensibilidad-luz button:active,
+body.modo-sensibilidad-luz .btn:active {
+  transform: translateY(0) !important;
+}
+
+/* inputs */
+body.modo-sensibilidad-luz input,
+body.modo-sensibilidad-luz textarea,
+body.modo-sensibilidad-luz select {
+  background: #3B4252 !important;
+  color: #D8DEE9 !important;
+  border: 2px solid #4C566A !important;
+  padding: 10px !important;
+  border-radius: 6px !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.modo-sensibilidad-luz input:focus,
+body.modo-sensibilidad-luz textarea:focus,
+body.modo-sensibilidad-luz select:focus {
+  border-color: #5E81AC !important;
+  background: #434C5E !important;
+  outline: 2px solid #88C0D0 !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 0 3px rgba(136, 192, 208, 0.15) !important;
+}
+
+body.modo-sensibilidad-luz input::placeholder,
+body.modo-sensibilidad-luz textarea::placeholder {
+  color: #7C8598 !important;
+  font-style: italic !important;
+  opacity: 0.8 !important;
+}
+
+body.modo-sensibilidad-luz label {
+  font-weight: 600 !important;
+  display: block !important;
+  margin-bottom: 6px !important;
+}
+
+body.modo-sensibilidad-luz .servicio,
+body.modo-sensibilidad-luz .caso-card,
+body.modo-sensibilidad-luz .perfil-card,
+body.modo-sensibilidad-luz .detalle-servicio,
+body.modo-sensibilidad-luz .lista-articulos article {
+  background: #3B4252 !important;
+  color: #D8DEE9 !important;
+  border: 2px solid #4C566A !important;
+  border-radius: 8px !important;
+  padding: 1.5rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.modo-sensibilidad-luz .servicio:hover,
+body.modo-sensibilidad-luz .caso-card:hover {
+  border-color: #5E81AC !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 6px 16px rgba(94, 129, 172, 0.2) !important;
+}
+
+body.modo-sensibilidad-luz .servicio h3,
+body.modo-sensibilidad-luz .caso-card h3,
+body.modo-sensibilidad-luz .lista-articulos article h3 {
+  color: #ECEFF4 !important;
+  margin-bottom: 0.8rem !important;
+}
+
+body.modo-sensibilidad-luz .servicio p,
+body.modo-sensibilidad-luz .caso-card p,
+body.modo-sensibilidad-luz .lista-articulos article p {
+  color: #D8DEE9 !important;
+  line-height: 1.6 !important;
+}
+
+/* taules */
+body.modo-sensibilidad-luz table,
+body.modo-sensibilidad-luz .admin-table { 
+  border: 2px solid #4C566A !important;
+  color: #D8DEE9 !important;
+  background: #3B4252 !important;
+  border-collapse: separate !important;
+  border-spacing: 2px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+body.modo-sensibilidad-luz th,
+body.modo-sensibilidad-luz td {
+  border: 2px solid #4C566A !important;
+  color: #D8DEE9 !important;
+  background: #3B4252 !important;
+  padding: 12px !important;
+  text-align: left !important;
+}
+
+body.modo-sensibilidad-luz th {
+  background: #434C5E !important;
+  color: #ECEFF4 !important;
+  font-weight: 700 !important;
+}
+
+body.modo-sensibilidad-luz tr:hover td {
+  background: #434C5E !important;
+  transition: background 0.2s ease !important;
+}
+
+body.modo-sensibilidad-luz tr:nth-child(even) td {
+  background: #373E4C !important;
+}
+
+body.modo-sensibilidad-luz footer {
+  background: #3B4252 !important;
+  color: #D8DEE9 !important;
+  border-top: 2px solid #4C566A !important;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.modo-sensibilidad-luz footer a {
+  color: #88C0D0 !important;
+}
+
+body.modo-sensibilidad-luz footer a:hover {
+  color: #A3BE8C !important;
+}
+
+body.modo-sensibilidad-luz .hero {
+  background: #3B4252 !important;
+  border: 2px solid #4C566A !important;
+  padding: 3rem 2rem !important;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.modo-sensibilidad-luz .hero-content h2,
+body.modo-sensibilidad-luz .hero-content p {
+  color: #ECEFF4 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.modo-sensibilidad-luz .hero-buttons .btn-principal {
+  background: #5E81AC !important;
+  color: #ECEFF4 !important;
+  border: 2px solid #5E81AC !important;
+}
+
+body.modo-sensibilidad-luz .hero-buttons .btn-secundario {
+  background: transparent !important;
+  color: #ECEFF4 !important;
+  border: 2px solid #88C0D0 !important;
+}
+
+body.modo-sensibilidad-luz .quien-somos {
+  background: #2E3440 !important;
+  color: #D8DEE9 !important; 
+  padding: 3rem 2rem !important;
+}
+
+/* menu desplegable */
+body.modo-sensibilidad-luz .user-menu-dropdown {
+  background: #3B4252 !important;
+  border: 2px solid #4C566A !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+body.modo-sensibilidad-luz .user-menu-dropdown a {
+  color: #D8DEE9 !important;
+  padding: 12px 16px !important;
+  transition: all 0.2s ease !important;
+  border-bottom: 1px solid #434C5E !important;
+}
+
+body.modo-sensibilidad-luz .user-menu-dropdown a:last-child {
+  border-bottom: none !important;
+}
+
+body.modo-sensibilidad-luz .user-menu-dropdown a:hover,
+body.modo-sensibilidad-luz .user-menu-dropdown a:focus { 
+  background: #434C5E !important;
+  color: #ECEFF4 !important;
+  padding-left: 20px !important;
+}
+
+/* botó accessibilitat */
+body.modo-sensibilidad-luz #abrir-accesibilidad {
+  background: #5E81AC !important;
+  color: #ECEFF4 !important;
+  border: 2px solid #4C566A !important;
+  box-shadow: 0 4px 12px rgba(94, 129, 172, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+body.modo-sensibilidad-luz #abrir-accesibilidad:hover {
+  background: #81A1C1 !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 16px rgba(129, 161, 193, 0.4) !important;
+}
+
+/* protecció del modal */
+body.modo-sensibilidad-luz .modal {
+  background: rgba(46, 52, 64, 0.9) !important; 
+}
+
+body.modo-sensibilidad-luz .modal-contenido {
+  background: white !important;
+  color: #333 !important;
+  border: 2px solid #ccc !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.modo-sensibilidad-luz #modal-accesibilidad h2,
+body.modo-sensibilidad-luz #modal-accesibilidad h3,
+body.modo-sensibilidad-luz #modal-accesibilidad p,
+body.modo-sensibilidad-luz #modal-accesibilidad label,
+body.modo-sensibilidad-luz #modal-accesibilidad span {
+  color: #333 !important;
+}
+
+body.modo-sensibilidad-luz #modal-accesibilidad button {
+  background: #0077ff !important;
+  color: white !important;
+}
+
+body.modo-sensibilidad-luz #modal-accesibilidad select,
+body.modo-sensibilidad-luz #modal-accesibilidad input {
+  background: white !important;
+  color: #333 !important;
+  border: 2px solid #ccc !important;
+}
+
+/* contáctanos */
+body.modo-sensibilidad-luz .contacto-container {
+  background: #3B4252 !important;
+  color: #D8DEE9 !important;
+  border: 2px solid #4C566A !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.modo-sensibilidad-luz .contacto-container h1 {
+  color: #ECEFF4 !important;
+}
+
+body.modo-sensibilidad-luz .contacto-form input,
+body.modo-sensibilidad-luz .contacto-form textarea {
+  background: #3B4252 !important;
+  color: #D8DEE9 !important;
+  border: 2px solid #4C566A !important;
+}
+
+/* perfil usuari i admin */
+body.modo-sensibilidad-luz .admin-container,
+body.modo-sensibilidad-luz .perfil-card {
+  background: #3B4252 !important;
+  color: #D8DEE9 !important;
+  border: 2px solid #4C566A !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.modo-sensibilidad-luz .admin-menu {
+  background: #3B4252 !important;
+  border-right: 2px solid #4C566A !important;
+}
+
+body.modo-sensibilidad-luz .admin-menu a {
+  color: #D8DEE9 !important;
+  transition: all 0.2s ease !important;
+}
+
+body.modo-sensibilidad-luz .admin-menu a.active {
+  background: #5E81AC !important;
+  color: #ECEFF4 !important;
+  font-weight: 700 !important;
+}
+
+body.modo-sensibilidad-luz .admin-menu a:hover {
+  background: #434C5E !important;
+  color: #ECEFF4 !important;
+}
+
+body.modo-sensibilidad-luz .perfil-card h3 {
+  color: #ECEFF4 !important;
+}
+
+body.modo-sensibilidad-luz .perfil-card p,
+body.modo-sensibilidad-luz .perfil-card strong {
+  color: #D8DEE9 !important;
+}
+
+/* serveis / blog de home */
+body.modo-sensibilidad-luz .servicios-home,
+body.modo-sensibilidad-luz .blog-home {
+  background: #2E3440 !important;
+  padding: 3rem 2rem !important;
+}
+
+body.modo-sensibilidad-luz .lista-servicios-home a {
+  color: #88C0D0 !important;
+}
+
+body.modo-sensibilidad-luz .lista-servicios-home a:hover {
+  color: #A3BE8C !important;
+}
+
+body.modo-sensibilidad-luz .lista-articulos article h3 a {
+  color: #88C0D0 !important;
+  text-decoration: none !important;
+}
+
+body.modo-sensibilidad-luz .lista-articulos article h3 a:hover {
+  color: #A3BE8C !important;
+  text-decoration: underline !important;
+}
+
+body.modo-sensibilidad-luz img {
+  border: 2px solid #4C566A !important;
+  border-radius: 8px !important;
+  /* redueix brillo imatges */
+  opacity: 0.95 !important;
+  transition: opacity 0.3s ease !important;
+}
+
+body.modo-sensibilidad-luz img:hover {
+  opacity: 1 !important;
+}
+
+body.modo-sensibilidad-luz svg,
+body.modo-sensibilidad-luz i {
+  color: #88C0D0 !important;
+  opacity: 0.9 !important;
+}
+
+body.modo-sensibilidad-luz *:focus {
+  outline: 2px solid #88C0D0 !important;
+  outline-offset: 2px !important;
+}
+
+body.modo-sensibilidad-luz ::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+}
+
+body.modo-sensibilidad-luz ::-webkit-scrollbar-track {
+  background: #3B4252 !important;
+}
+
+body.modo-sensibilidad-luz ::-webkit-scrollbar-thumb {
+  background: #5E81AC !important;
+  border-radius: 5px !important;
+}
+
+body.modo-sensibilidad-luz ::-webkit-scrollbar-thumb:hover {
+  background: #81A1C1 !important;
+}
+
+/* Filtre de llum blava */
+body.modo-sensibilidad-luz::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: rgba(251, 229, 214, 0.015) !important; /* Filtre */
+  pointer-events: none !important;
+  z-index: 9998 !important;
+}

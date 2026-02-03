@@ -1,0 +1,95 @@
+.contacto-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  background: var(--color-card); 
+  color: var(--color-card-text);  
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.contacto-container h1 {
+  font-size: 2rem;
+  text-align: center;
+  color: var(--color-primario);
+  margin-bottom: 20px;
+}
+
+.contacto-container p {
+  text-align: center;
+  margin-bottom: 25px;
+  color: var(--text-secondary);
+}
+
+/* formulari */
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contacto-form label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: var(--text-color);
+}
+
+.contacto-form input,
+.contacto-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #ccc);
+  font-size: 15px;
+  background: var(--color-superficie);
+  border-color: var(--color-superficie-secundaria); 
+  color: var(--color-texto); 
+}
+
+.contacto-form textarea {
+  resize: vertical;
+}
+
+.contacto-form button,
+.btn-primary {
+  margin-top: 10px;
+  padding: 0.7rem;
+  border: none;
+  background: var(--color-primario);
+  color: var(--btn-text, #fff);
+  font-size: 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.contacto-form button:hover,
+.btn-primary:hover {
+  background: var(--color-secundario);
+}
+
+/* Mode fosc contactanos*/
+body.dark-mode .contacto-container {
+  background: var(--color-card);
+  color: var(--color-card-text);
+}
+
+body.dark-mode .contacto-container p {
+  color: var(--color-card-muted);
+}
+
+body.dark-mode .contacto-form input,
+body.dark-mode .contacto-form textarea {
+  background: var(--color-superficie);
+  border-color: var(--color-superficie-secundaria);
+  color: var(--color-texto);
+
+}
+
+@media (max-width: 768px) {
+  .contacto-container {
+    margin: 20px;
+    padding: 20px;
+  }
+}
